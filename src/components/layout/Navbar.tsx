@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ShoppingBag, Search } from "lucide-react";
+import Image from "next/image";
 
 import {
   Popover,
@@ -13,29 +14,35 @@ import {
   ShoppingBagIcon,
 } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
+import { IMAGE_PATHS } from "@/constants/paths";
 
 const navigation = {
   categories: [
     {
-      name: "Women",
-      clothing: [
+      name: "Joinery",
+      kitchen: [
         [
-          { name: "Table ware", href: "#" },
-          { name: "Dresses", href: "#" },
-          { name: "Pants", href: "#" },
-          { name: "Denim", href: "#" },
-          { name: "Sweaters", href: "#" },
-          { name: "T-Shirts", href: "#" },
-        ],
-        [
-          { name: "Jackets", href: "#" },
-          { name: "Activewear", href: "#" },
-          { name: "Shorts", href: "#" },
-          { name: "Swimwear", href: "#" },
-          { name: "Browse All", href: "#" },
+          { name: "Kitchen joinery", href: "#" },
+          { name: "Bedroom joinery", href: "#" },
+          { name: "Bathroom joinery", href: "#" },
+          { name: "Living room joinery", href: "#" },
+          { name: "Laundry room joinery", href: "#" },
         ],
       ],
-      accessories: [
+
+      bedroom: [
+        [
+          [
+            { name: "Jackets", href: "#" },
+            { name: "Activewear", href: "#" },
+            { name: "Shorts", href: "#" },
+            { name: "Swimwear", href: "#" },
+            { name: "Browse All", href: "#" },
+          ],
+        ],
+      ],
+
+      bathroom: [
         { name: "Shoes", href: "#" },
         { name: "Jewelry", href: "#" },
         { name: "Handbags", href: "#" },
@@ -43,6 +50,25 @@ const navigation = {
         { name: "Hats", href: "#" },
         { name: "Browse All", href: "#" },
       ],
+
+      living: [
+        { name: "Shoes", href: "#" },
+        { name: "Jewelry", href: "#" },
+        { name: "Handbags", href: "#" },
+        { name: "Socks", href: "#" },
+        { name: "Hats", href: "#" },
+        { name: "Browse All", href: "#" },
+      ],
+
+      laundry: [
+        { name: "Shoes", href: "#" },
+        { name: "Jewelry", href: "#" },
+        { name: "Handbags", href: "#" },
+        { name: "Socks", href: "#" },
+        { name: "Hats", href: "#" },
+        { name: "Browse All", href: "#" },
+      ],
+
       categories: [
         { name: "New Arrivals", href: "#" },
         { name: "Sale", href: "#" },
@@ -50,9 +76,10 @@ const navigation = {
         { name: "Artwork Tees", href: "#" },
       ],
     },
+
     {
-      name: "Men",
-      clothing: [
+      name: "Cabinets",
+      joinery: [
         [
           { name: "Dress Shirts", href: "#" },
           { name: "Pants", href: "#" },
@@ -84,8 +111,9 @@ const navigation = {
     },
   ],
   pages: [
-    { name: "Company", href: "#" },
-    { name: "Stores", href: "#" },
+    { name: "Recent projects", href: "#" },
+    { name: "About us", href: "#" },
+    { name: "Contact", href: "#" },
   ],
 };
 
@@ -100,8 +128,8 @@ export default function NavBar() {
   return (
     <div className="bg-white">
       <header
-        className={`fixed top-7 left-0 right-0 z-50 border-b border-stone-300 transition-all duration-300
-      ${scrolled ? "bg-[#f5f0e4]/90 backdrop-blur-md shadow-sm" : "bg-[#f5f0e4]"}`}
+        className={`fixed top-7 left-0 right-0 z-50 border-b border-stone-300 transition-all bg-white ${scrolled ? "backdrop-blur-sm" : ""}`}
+        style={{ "--nav-height": "92px" } as React.CSSProperties}
       >
         <nav aria-label="Top" className="mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="border-b border-gray-200 px-4 pb-14 sm:px-0 sm:pb-0">
@@ -110,21 +138,23 @@ export default function NavBar() {
               <div className="flex flex-1">
                 <a href="#">
                   <span className="sr-only">Your Company</span>
-                  <img
-                    alt=""
-                    src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
+                  <Image
                     className="h-8 w-auto"
+                    src={IMAGE_PATHS.logo}
+                    alt="NC Slater Group logo"
+                    width={100}
+                    height={40}
                   />
                 </a>
               </div>
 
               {/* Flyout menus */}
               <PopoverGroup className="absolute inset-x-0 bottom-0 sm:static sm:flex-1 sm:self-stretch">
-                <div className="flex h-14 space-x-8 overflow-x-auto border-t border-gray-200 px-4 pb-px sm:h-full sm:justify-center sm:overflow-visible sm:border-t-0 sm:pb-0">
+                <div className="flex h-14 space-x-10 overflow-x-auto border-t border-gray-200 px-4 pb-px sm:h-full text-center sm:justify-center sm:overflow-visible sm:border-t-0 sm:pb-0 flex-nowrap whitespace-nowrap">
                   {navigation.categories.map((category) => (
                     <Popover key={category.name} className="flex">
                       <div className="relative flex">
-                        <PopoverButton className="group relative flex items-center justify-center text-sm font-medium text-gray-700 transition-colors duration-200 ease-out hover:text-gray-800 data-open:text-indigo-600">
+                        <PopoverButton className="group cursor-pointer relative flex items-center justify-center text-center text-sm font-medium text-gray-700 transition-colors duration-200 ease-out hover:text-gray-800 data-open:text-indigo-600">
                           {category.name}
                           <span
                             aria-hidden="true"
@@ -158,7 +188,7 @@ export default function NavBar() {
                                       aria-labelledby="clothing-heading"
                                       className="space-y-6 sm:space-y-4"
                                     >
-                                      {category.clothing[0].map((item) => (
+                                      {category.kitchen?.[0]?.map((item) => (
                                         <li key={item.name} className="flex">
                                           <a
                                             href={item.href}
@@ -174,7 +204,7 @@ export default function NavBar() {
                                       aria-label="More clothing"
                                       className="mt-6 space-y-6 sm:mt-0 sm:space-y-4"
                                     >
-                                      {category.clothing[1].map((item) => (
+                                      {category.kitchen?.[1]?.map((item) => (
                                         <li key={item.name} className="flex">
                                           <a
                                             href={item.href}
@@ -201,7 +231,7 @@ export default function NavBar() {
                                     aria-labelledby="accessories-heading"
                                     className="mt-4 space-y-6 border-t border-gray-200 pt-6 sm:space-y-4"
                                   >
-                                    {category.accessories.map((item) => (
+                                    {category.living?.map((item) => (
                                       <li key={item.name} className="flex">
                                         <a
                                           href={item.href}
